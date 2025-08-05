@@ -2,6 +2,7 @@ import bin.com as com
 import bin.shell as shell
 import bin.functs as exts
 import sys
+import os
 
 try:
     ip, port = sys.argv[1:3]
