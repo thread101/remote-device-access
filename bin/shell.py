@@ -8,18 +8,21 @@ def run_command(cmd):
         directory = cmd[cmd.index("cd ")+3:]
         try:
             os.chdir(directory)
-            return os.getcwd()
+            result = f"\r{os.getcwd()}"
         
         except FileNotFoundError as e:
-            return e
+            result = f"\r{e}"
         
     else:
-        result = sb.run(cmd.split(), stdout=True, text=True)
+        r = sb.run(cmd.split(), stdout=True, text=True)
 
-        if result.returncode == 0:
-            return result.stdout
+        if r.returncode == 0:
+            result = f"\r{r.stdout}"
         
-        return result.stderr
+        else:
+            result = f"\r{r.stderr}"
+
+    return f"{result}\n\n{os.getcwd()}> "
  
 
-print(run_command("ls bin"))
+print(run_command("pwd"))
