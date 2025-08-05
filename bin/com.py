@@ -20,16 +20,19 @@ class server(threading.Thread):
             self.connections.append(connection)
 
     def recv(self, client, dsize=1024):
-        s = self.s
-        msg = s.recv(client, dsize).decode()
+        assert type(client) == socket.socket, "wrong client object"
+        msg = client.recv(dsize).decode()
         return msg
     
     def send(self, client, msg):
+        assert type(client) == socket.socket, "wrong client object"
         msg = msg.encode("utf-8")
         client.send(msg)
 
-s = server(ip="127.0.0.1", port="5000")
+s = server(ip="127.0.0.1", port=5001)
 s.start()
 
-
-
+while s.is_alive:
+    for i in s.connections:
+        print(s.recv(i[0]))
+        s.send(i[0], "message received")
