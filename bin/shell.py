@@ -22,4 +22,4 @@ def run(cmd):
             return result.stderr
  
 
-print(run("cd remote-access"))
+print(run("ls"))
