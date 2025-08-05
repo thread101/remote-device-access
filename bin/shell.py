@@ -14,7 +14,7 @@ def run_command(cmd):
             result = f"\r{e}"
         
     else:
-        r = sb.run(cmd.split(), stdout=True, text=True)
+        r = sb.run(cmd.split(), text=True, capture_output=True)
 
         if r.returncode == 0:
             result = f"\r{r.stdout}"
@@ -22,7 +22,27 @@ def run_command(cmd):
         else:
             result = f"\r{r.stderr}"
 
-    return f"{result}\n\n{os.getcwd()}> "
- 
+    return f"{result}\n{os.getcwd()}> "
 
-print(run_command("pwd"))
+
+def format_terminal(text):
+
+    width = os.get_terminal_size().columns
+    print(width)
+    prompt = text.split("\n")[-1]
+    texts = text.split("\n")[:-1]
+    size = max([len(i) for i in texts])
+ 
+    t = ""
+    for _txt in texts:
+        txt = f"{_txt}{' '*(size-len(_txt))}  "
+        if len(t.split('\n')[-1]) + len(txt) <= width:
+            t += txt
+
+        else:
+            t += f"\n{txt}"
+
+    return t + "\n\n" + prompt
+
+
+print(format_terminal(run_command("ls /etc")))
