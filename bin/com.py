@@ -2,22 +2,22 @@ import socket
 import threading
 
 class server(threading.Thread):
-    def __init__(self, *args, ip, port, nclients=1, **kwags):
+    def __init__(self, *args, ip, port, nclients=5, **kwags):
         assert type(port) == int, "port address must be of type interger"
         s = socket.socket()
         s.bind((ip, port))
         s.listen(nclients)
         self.nclients = nclients
         self.s = s
-        self.connections = []
+        self.clients = []
         super().__init__(*args, **kwags)
 
     def run(self):
         s = self.s
         nclients = self.nclients
         for i in range(nclients):
-            connection = s.accept()
-            self.connections.append(connection)
+            c = s.accept()
+            self.clients.append(c)
 
     def recv(self, client, dsize=1024):
         assert type(client) == socket.socket, "wrong client object"
@@ -29,10 +29,20 @@ class server(threading.Thread):
         msg = msg.encode("utf-8")
         client.send(msg)
 
-s = server(ip="127.0.0.1", port=5001)
-s.start()
 
-while s.is_alive:
-    for i in s.connections:
-        print(s.recv(i[0]))
-        s.send(i[0], "message received")
+class client:
+    def __init__(self, ip, port):
+        assert type(port) == int, "port should be an interger"
+        c = socket.socket()
+        c.connect((ip, port))
+        self.c = c
+
+    def recv(self, dsize=1024):
+        c = self.c
+        msg = c.recv(dsize).decode()
+        return msg
+    
+    def send(self, msg):
+        c = self.c
+        msg = msg.encode("utf-8")
+        c.send(msg)
