@@ -3,7 +3,7 @@ import os
 import functs as exts
 
 @exts.critical
-def run(cmd):
+def run_command(cmd):
     if "cd " in cmd:
         directory = cmd[cmd.index("cd ")+3:]
         try:
@@ -14,12 +14,12 @@ def run(cmd):
             return e
         
     else:
-        a = cmd.split()
-        result = sb.run(a, stdout=True, text=True)
+        result = sb.run(cmd.split(), stdout=True, text=True)
+
         if result.returncode == 0:
             return result.stdout
-        else:
-            return result.stderr
+        
+        return result.stderr
  
 
-print(run("ls"))
+print(run_command("ls bin"))
