@@ -30,6 +30,7 @@ def main():
             if r not in [None, ""]:
                 print(r)
 
+from time import sleep
 is_terminated = False
 try:
     while s.clients == []:
@@ -42,14 +43,19 @@ try:
             main()
         except Exception as e:
             print("Error:", e)
-            r = send(client, e)
+            r = send(client, f"Runtime Error: {e}\n\n{shell.os.getcwd()}")
             if r not in [None, ""]:
                 print(r)
 
 
 except KeyboardInterrupt:
-    send(client, "exit [1]")
+    r = send(client, "exit [1]")
+    if r not in [None, ""]:
+        print(r)
 
 finally:
-    s.clo
+    s.close(client)
+    s.end()
     print("connection terminated")
+    sleep(3)
+    shell.os.system("cls")
