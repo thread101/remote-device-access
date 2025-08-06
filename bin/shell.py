@@ -1,5 +1,10 @@
 import subprocess as sb
 import os
+from pathlib import Path
+import sys
+
+path = Path(__file__).resolve().parent
+sys.path.insert(0, path)
 import functs as exts
 
 @exts.critical

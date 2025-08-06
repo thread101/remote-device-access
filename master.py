@@ -21,3 +21,6 @@ def send(msg):
 def recv(dsize=1024):
     slave.recv(dsize)
 
+def main():
+    while True:
+    
