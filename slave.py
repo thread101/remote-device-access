@@ -13,7 +13,8 @@ def send(client, msg):
 
 @exts.critical
 def recv(client, dsize=1024):
-    s.recv(client, dsize)
+    result = s.recv(client, dsize)
+    return result
 
 def main():
     global client, send, recv, is_terminated

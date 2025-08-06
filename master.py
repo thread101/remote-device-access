@@ -8,7 +8,7 @@ import os
 try:
     ip = sys.argv[1]
 
-except ValueError:
+except IndexError:
     ip = input("ip: ")
 
 port = 2233
@@ -20,12 +20,13 @@ def send(msg):
 
 @exts.critical
 def recv(dsize=1024):
-    slave.recv(dsize)
+    result = slave.recv(dsize)
+    return result
 
 def response():
     global client, cat, is_connected
     while True:
-        resp = recv(client)
+        resp = recv()
         if cat:
             print(f"\r{resp}> ", end="")
             cat = False
@@ -44,7 +45,7 @@ def main():
     t = threading.Thread(target=response)
     t.start()
     while True:
-        cmd = input("> ")
+        cmd = input()
 
         if "cat " in cmd:
             cat = True
