@@ -1,6 +1,9 @@
 import socket
 import threading
 
+HOSTNAME = socket.gethostname()
+IP = socket.gethostbyname(HOSTNAME)
+
 class server(threading.Thread):
     def __init__(self, *args, ip, port, nclients=5, **kwags):
         assert type(port) == int, "port address must be of type interger"
@@ -29,6 +32,13 @@ class server(threading.Thread):
         msg = msg.encode("utf-8")
         client.send(msg)
 
+    def close(self, client):
+        assert type(client) == socket.socket, "wrong client object"
+        client.close()
+
+    def end(self):
+        s = self.s
+        s.close()
 
 class client:
     def __init__(self, ip, port):
@@ -46,3 +56,7 @@ class client:
         c = self.c
         msg = msg.encode("utf-8")
         c.send(msg)
+
+    def close(self):
+        c = self.c
+        c.close()

@@ -5,13 +5,13 @@ import sys
 import os
 
 try:
-    ip, port = sys.argv[1:3]
+    ip = sys.argv[1]
 
 except ValueError:
     ip = input("ip: ")
-    port = input("port: ")
 
-slave = com.client(ip, int(port))
+port = 2233
+slave = com.client(ip, port)
 
 @exts.critical
 def send(msg):
