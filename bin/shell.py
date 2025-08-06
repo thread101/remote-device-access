@@ -1,11 +1,11 @@
 import subprocess as sb
 import os
-from pathlib import Path
-import sys
 
-path = Path(__file__).resolve().parent
-sys.path.insert(0, path)
-import functs as exts
+if __name__ == "__main__":  
+    import functs as exts
+
+else:
+    import bin.functs as exts
 
 @exts.critical
 def run_command(cmd):
@@ -27,7 +27,7 @@ def run_command(cmd):
         else:
             result = f"{r.stderr}"
 
-    return f"{result}\n{os.getcwd()}> "
+    return f"{result}\n{os.getcwd()}"
 
 
 def format_terminal(text):

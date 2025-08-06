@@ -1,6 +1,7 @@
 import bin.com as com
 import bin.shell as shell
 import bin.functs as exts
+import threading
 import sys
 import os
 
@@ -21,6 +22,48 @@ def send(msg):
 def recv(dsize=1024):
     slave.recv(dsize)
 
-def main():
+def response():
+    global client, cat, is_connected
     while True:
-    
+        resp = recv(client)
+        if cat:
+            print(f"\r{resp}> ", end="")
+            cat = False
+
+        elif "exit" in resp:
+            print(resp)
+            is_connected = False
+            break
+
+        else:
+            print(f"{shell.format_terminal(resp)}> " , end="")
+
+cat = False
+def main():
+    global cat, send
+    t = threading.Thread(target=response)
+    t.start()
+    while True:
+        cmd = input("> ")
+
+        if "cat " in cmd:
+            cat = True
+
+        r = send(cmd)
+        if r not in [None, ""]:
+            print(r)
+
+is_connected = True
+try:
+    while is_connected:
+        try:
+            main()
+        except Exception as e:
+            print("runtime error:", e)
+
+except Exception as e:
+    print("\n", e)
+
+finally:
+    slave.close()
+    print("\nconnection terminated")
