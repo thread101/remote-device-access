@@ -8,19 +8,19 @@ def run_command(cmd):
         directory = cmd[cmd.index("cd ")+3:]
         try:
             os.chdir(directory)
-            result = f"\r{os.getcwd()}"
+            result = f"{os.getcwd()}"
         
         except FileNotFoundError as e:
-            result = f"\r{e}"
+            result = f"{e}"
         
     else:
         r = sb.run(cmd.split(), text=True, capture_output=True)
 
         if r.returncode == 0:
-            result = f"\r{r.stdout}"
+            result = f"{r.stdout}"
         
         else:
-            result = f"\r{r.stderr}"
+            result = f"{r.stderr}"
 
     return f"{result}\n{os.getcwd()}> "
 
@@ -33,7 +33,7 @@ def format_terminal(text):
     texts = text.split("\n")[:-1]
     size = max([len(i) for i in texts])
  
-    t = ""
+    t = "\r"
     for _txt in texts:
         txt = f"{_txt}{' '*(size-len(_txt))}  "
         if len(t.split('\n')[-1]) + len(txt) <= width:
@@ -44,5 +44,3 @@ def format_terminal(text):
 
     return t + "\n\n" + prompt
 
-
-print(format_terminal(run_command("ls /etc")))
