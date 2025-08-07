@@ -1,6 +1,7 @@
 import bin.com as com
 import bin.functs as exts
 import bin.shell as shell
+import bin.httpServer as httphost
 
 ip = com.IP
 print(f"ip: {ip}")
@@ -9,7 +10,7 @@ s.start()
 
 @exts.critical
 def send(client, msg):
-    s.send(client, msg)
+    s.send(client, f"{msg}\n{shell.os.getcwd()}")
 
 @exts.critical
 def recv(client, dsize=1024):
@@ -20,10 +21,20 @@ def main():
     global client, send, recv, is_terminated
     while True:
         cmd = recv(client)
-        if "exit" in cmd:
+
+        if cmd == "exit":
             is_terminated = True
             send(client, "exit [0]")
             break
+
+        elif cmd[0] == "#":
+            try:
+                port = int(cmd[1:])
+                httphost.server(path="./", port=port).start()
+                send(client, f"access [{shell.os.getcwd()}] at http://{ip}:{port}")
+
+            except Exception as e:
+                send(client, f"Error: {e}")
 
         else:
             result = shell.run_command(cmd)
@@ -39,16 +50,19 @@ try:
         pass
 
     client = s.clients[0][0]
-    send(client, shell.os.getcwd())
+    send(client, "")
     print("connection established")
     while not is_terminated:
         try:
             main()
+
         except Exception as e:
             print("Error:", e)
-            r = send(client, f"Runtime Error: {e}\n\n{shell.os.getcwd()}")
-            if r not in [None, ""]:
-                print(r)
+            try:
+                s.send(client, f"Runtime Error: {e}")
+
+            except BrokenPipeError:
+                is_terminated = True
 
 except KeyboardInterrupt:
     r = send(client, "exit [1]")

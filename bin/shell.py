@@ -13,7 +13,7 @@ def run_command(cmd):
         directory = cmd[cmd.index("cd ")+3:]
         try:
             os.chdir(directory)
-            result = f"{os.getcwd()}"
+            result = ""
         
         except FileNotFoundError as e:
             result = f"{e}"
@@ -27,7 +27,7 @@ def run_command(cmd):
         else:
             result = f"{r.stderr}"
 
-    return f"{result}\n{os.getcwd()}"
+    return f"{result}"
 
 
 def format_terminal(text):
