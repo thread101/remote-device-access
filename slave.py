@@ -42,7 +42,6 @@ def main():
             if r not in [None, ""]:
                 print(r)
 
-from time import sleep
 is_terminated = False
 
 try:
@@ -73,5 +72,4 @@ finally:
     s.close(client)
     s.end()
     print("connection terminated")
-    sleep(3)
     shell.os.system("clear")
