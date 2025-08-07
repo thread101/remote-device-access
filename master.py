@@ -3,7 +3,6 @@ import bin.shell as shell
 import bin.functs as exts
 import threading
 import sys
-import os
 
 try:
     ip = sys.argv[1]
@@ -24,7 +23,7 @@ def recv(dsize=1024):
     return result
 
 def response():
-    global client, cat, is_connected
+    global client, cat
     while True:
         resp = recv()
         if cat:
@@ -33,8 +32,7 @@ def response():
 
         elif "exit" in resp:
             print(resp)
-            is_connected = False
-            break
+            shell.os._exit(0)
 
         else:
             print(f"{shell.format_terminal(resp)}> " , end="")
@@ -54,9 +52,8 @@ def main():
         if r not in [None, ""]:
             print(r)
 
-is_connected = True
 try:
-    while is_connected:
+    while True:
         try:
             main()
         except Exception as e:
@@ -68,3 +65,4 @@ except Exception as e:
 finally:
     slave.close()
     print("\nconnection terminated")
+

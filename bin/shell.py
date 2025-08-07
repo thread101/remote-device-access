@@ -31,9 +31,8 @@ def run_command(cmd):
 
 
 def format_terminal(text):
-
+    text = text if "\n" in text else f"\n{text}"
     width = os.get_terminal_size().columns
-    print(width)
     prompt = text.split("\n")[-1]
     texts = text.split("\n")[:-1]
     size = max([len(i) for i in texts])

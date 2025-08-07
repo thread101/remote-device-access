@@ -38,6 +38,7 @@ try:
         pass
 
     client = s.clients[0][0]
+    send(client, shell.os.getcwd())
     print("connection established")
     while not is_terminated:
         try:
@@ -47,7 +48,6 @@ try:
             r = send(client, f"Runtime Error: {e}\n\n{shell.os.getcwd()}")
             if r not in [None, ""]:
                 print(r)
-
 
 except KeyboardInterrupt:
     r = send(client, "exit [1]")
@@ -59,4 +59,4 @@ finally:
     s.end()
     print("connection terminated")
     sleep(3)
-    shell.os.system("cls")
+    shell.os.system("clear")
