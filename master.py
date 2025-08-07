@@ -62,7 +62,11 @@ def main():
     while True:
         cmd = input()
 
-        if " @ " in cmd:
+        if cmd[0] == "@":
+            shell.os.system(cmd[1:])
+            continue
+
+        elif " @ " in cmd:
             saveto = cmd[cmd.index(" @ ")+3:]
             cmd = cmd[:cmd.index(" @ ")]
 
