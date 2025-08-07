@@ -33,6 +33,7 @@ def main():
 
 from time import sleep
 is_terminated = False
+
 try:
     while s.clients == []:
         pass
