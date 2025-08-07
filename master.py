@@ -21,16 +21,32 @@ def send(msg):
 def recv(dsize=1024):
     result = slave.recv(dsize)
     return result
+    
+@exts.critical
+def save(mes, loc):
+	with open(loc, "w") as f:
+		f.write(mes)
+		
+	return f"saved to: {saveto}"
 
 def response():
-    global client, cat
+    global client, cat, saveto, save
     while True:
         resp = recv()
-        if cat:
+        if saveto is not None:
+            prompt = resp.split("\n")[-1]
+            mes = resp.replace(prompt, "")
+			
+            r = save(mes, saveto)
+            saveto = None
+            print(f"{r}\n\n{prompt}> ", end="")
+        	
+        elif cat:
             print(f"\r{resp}> ", end="")
             cat = False
 
         elif "exit" in resp:
+            slave.close()
             print(resp)
             shell.os._exit(0)
 
@@ -38,14 +54,19 @@ def response():
             print(f"{shell.format_terminal(resp)}> " , end="")
 
 cat = False
+saveto = None
 def main():
-    global cat, send
+    global cat, send, saveto
     t = threading.Thread(target=response)
     t.start()
     while True:
         cmd = input()
 
-        if "cat " in cmd:
+        if " @ " in cmd:
+            saveto = cmd[cmd.index(" @ ")+3:]
+            cmd = cmd[:cmd.index(" @ ")]
+
+        elif "cat " in cmd:
             cat = True
 
         r = send(cmd)
