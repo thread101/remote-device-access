@@ -26,6 +26,5 @@ class server(threading.Thread):
             def log_message(self, format, *args):
                 return
 
-        self.handler = handler
         with socketserver.TCPServer(("", port), handler) as httpd:
             httpd.serve_forever()
